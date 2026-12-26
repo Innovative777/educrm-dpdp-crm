@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Zero-Trust CRM serves session-scoped, IP-checked, masked payloads per request.
+  // Keeping cacheComponents disabled avoids caching sensitive state across users.
   turbopack: {
     rules: {
       "*.css": {
