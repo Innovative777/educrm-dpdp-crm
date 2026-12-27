@@ -13,6 +13,8 @@ import {
   Download,
   AlertTriangle,
   ArrowLeft,
+  ShieldCheck,
+  Wrench,
 } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { useApp } from "@/components/app-provider";
@@ -357,6 +359,84 @@ export function SecurityDashboard() {
                 </CardContent>
               </Card>
             )}
+
+            {/* DPDP Breach & Export Readiness Summary */}
+            <Card>
+              <CardHeader className="pb-3 flex flex-row flex-wrap items-start justify-between gap-2">
+                <div>
+                  <CardTitle className="flex items-center gap-2">
+                    <ShieldCheck className="h-4 w-4 text-emerald-700" />
+                    DPDP Breach &amp; Export Readiness
+                  </CardTitle>
+                  <CardDescription>
+                    Explicit production-gap matrix: what is live-enforced today vs. hackathon-simulated vs. Week-1 sprint scope
+                  </CardDescription>
+                </div>
+                <Badge variant="outline" className="font-mono text-[10px]">
+                  docs/handover-roadmap.md
+                </Badge>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                  {/* Active Controls */}
+                  <div className="rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <span className="font-semibold text-emerald-950 flex items-center gap-1.5">
+                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700" />
+                        Active Controls
+                      </span>
+                      <Badge variant="success" className="text-[10px]">
+                        LIVE
+                      </Badge>
+                    </div>
+                    <ul className="space-y-1.5 text-[11px] text-emerald-950/90 leading-relaxed">
+                      <li>• Fail-closed <code className="font-mono text-[10px]">403</code> admin isolation on <code className="font-mono text-[10px]">/security</code> &amp; admin APIs (<code className="font-mono text-[10px]">src/proxy.ts</code>).</li>
+                      <li>• Server-side PII masking (<code className="font-mono text-[10px]">phoneRaw</code>/<code className="font-mono text-[10px]">emailRaw</code> stripped) + POC user/pod <code className="font-mono text-[10px]">403</code> scoping.</li>
+                      <li>• Hard-blocked bulk export (<code className="font-mono text-[10px]">POST /api/export → 403</code>), copy guard, dynamic watermark &amp; step-up access reason.</li>
+                      <li>• 60s idempotency/dedup guard on <code className="font-mono text-[10px]">/api/interactions/simulate</code>.</li>
+                    </ul>
+                  </div>
+
+                  {/* Simulated / Unverified */}
+                  <div className="rounded-xl border border-amber-200 bg-amber-50/40 p-4 space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <span className="font-semibold text-amber-950 flex items-center gap-1.5">
+                        <AlertTriangle className="h-3.5 w-3.5 text-amber-700" />
+                        Unverified / Simulated
+                      </span>
+                      <Badge variant="warning" className="text-[10px]">
+                        POC
+                      </Badge>
+                    </div>
+                    <ul className="space-y-1.5 text-[11px] text-amber-950/90 leading-relaxed">
+                      <li>• Unsigned <code className="font-mono text-[10px]">educrm_role</code> demo cookie in place of signed SSO JWT + MFA.</li>
+                      <li>• Simulated office IP/device tokens (<code className="font-mono text-[10px]">10.24.16.x</code>) instead of real mTLS/WebAuthn attestation.</li>
+                      <li>• <code className="font-mono text-[10px]">listAuditLogs()</code> &amp; <code className="font-mono text-[10px]">listDevices()</code> read in-memory store; <code className="font-mono text-[10px]">appendAuditLog()</code> uses un-awaited DB insert.</li>
+                      <li>• Stubbed telephony/WA relays &amp; single-instance dedup map.</li>
+                    </ul>
+                  </div>
+
+                  {/* Week-1 Remediation */}
+                  <div className="rounded-xl border border-blue-200 bg-blue-50/40 p-4 space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <span className="font-semibold text-blue-950 flex items-center gap-1.5">
+                        <Wrench className="h-3.5 w-3.5 text-blue-700" />
+                        Week-1 Remediation
+                      </span>
+                      <Badge variant="info" className="text-[10px]">
+                        DAY 1–7
+                      </Badge>
+                    </div>
+                    <ul className="space-y-1.5 text-[11px] text-blue-950/90 leading-relaxed">
+                      <li>• Swap demo cookie for <strong>Supabase Auth SSO + TOTP MFA</strong>.</li>
+                      <li>• Enforce real edge IP + MDM/WebAuthn check against <code className="font-mono text-[10px]">registered_devices</code>.</li>
+                      <li>• Move audit/device reads to Postgres + serialize hash chain via transactional <strong>RPC advisory lock</strong>.</li>
+                      <li>• Add HMAC webhook verification &amp; DB unique key for carrier retries.</li>
+                    </ul>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
 
             {/* Registered Office Devices */}
             <Card>

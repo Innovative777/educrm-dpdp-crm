@@ -125,12 +125,20 @@ export function ChannelSimulatorDrawer() {
       });
       const data = await res.json();
       if (res.ok) {
-        pushToast({
-          variant: "success",
-          title: `${CHANNEL_META[channel].label} event injected`,
-          description: "Live student timeline & intent score updated.",
-        });
-        refreshData();
+        if (data.deduplicated) {
+          pushToast({
+            variant: "info",
+            title: "Duplicate event suppressed",
+            description: "Idempotency guard prevented a duplicate timeline entry and intent double-boost.",
+          });
+        } else {
+          pushToast({
+            variant: "success",
+            title: `${CHANNEL_META[channel].label} event injected`,
+            description: "Live student timeline & intent score updated.",
+          });
+          refreshData();
+        }
         setSimulatorOpen(false);
       } else {
         pushToast({
