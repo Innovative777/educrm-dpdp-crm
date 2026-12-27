@@ -7,6 +7,10 @@ EduCRM unifies all **7 admissions channels** into a single chronological student
 
 It boots cleanly out of the box with **zero external keys** using an automatic in-memory seed adapter and deterministic AI fallback—and seamlessly connects to **Supabase** and **Gemini API** as soon as env vars are added.
 
+## Video Demonstration
+
+- **[Watch the 3-Minute EduCRM Demo Video (Google Drive)](https://drive.google.com/file/d/19r2Qykgdq4fR-7oYiM7REPTwmM4C4ePx/view?usp=drivesdk)**
+
 ---
 
 ## Architecture Diagram
@@ -138,5 +142,8 @@ vercel
 ## Documentation
 - [`docs/security-note.md`](./docs/security-note.md) — 1-page DPDP Act 2023 safeguards summary
 - [`docs/cost-per-user.md`](./docs/cost-per-user.md) — Serverless seat-cost breakdown (50 / 100 / 500 seats)
+- [`docs/handover-roadmap.md`](./docs/handover-roadmap.md) — 30-day internship handover roadmap
+- [`docs/educrm-pitch-deck.html`](./docs/educrm-pitch-deck.html) — 10-slide print-to-PDF executive pitch deck
+- [`docs/qa-prep.md`](./docs/qa-prep.md) — Pre-recording & judge Q&A cheat sheet
 - [`supabase/schema.sql`](./supabase/schema.sql) — Tables, `students_masked` view, immutability triggers, and RLS
 - [`supabase/seed.sql`](./supabase/seed.sql) — Realistic Indian higher-ed leads, 3 roles, devices, and multi-channel logs

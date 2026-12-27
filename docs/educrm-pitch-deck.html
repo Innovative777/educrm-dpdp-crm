@@ -1,0 +1,1587 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EduCRM — Executive Pitch Deck | NOVA '26 (TAWG Creatology)</title>
+    <style>
+      :root {
+        --navy: #0f2942;
+        --navy-deep: #081829;
+        --navy-soft: #173a5c;
+        --blue: #1d4ed8;
+        --blue-bg: #eff6ff;
+        --blue-bd: #bfdbfe;
+        --emerald: #047857;
+        --emerald-bg: #ecfdf5;
+        --emerald-bd: #a7f3d0;
+        --amber: #b45309;
+        --amber-bg: #fffbeb;
+        --amber-bd: #fde68a;
+        --rose: #be123c;
+        --rose-bg: #fff1f2;
+        --rose-bd: #fecdd3;
+        --ink: #0f172a;
+        --slate: #475569;
+        --muted: #64748b;
+        --line: #e2e8f0;
+        --surface: #f8fafc;
+        --white: #ffffff;
+        --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        font-family: var(--sans);
+        background: #e2e8f0;
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* On-screen presentation wrapper */
+      .deck {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+        padding: 28px 20px 88px;
+      }
+
+      /* Exact 16:9 slide canvas (1280 x 720) */
+      .slide {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        background: var(--white);
+        border-radius: 12px;
+        box-shadow: 0 20px 50px rgba(8, 24, 41, 0.14), 0 2px 6px rgba(8, 24, 41, 0.08);
+        overflow: hidden;
+        padding: 52px 64px 48px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        page-break-after: always;
+        break-after: page;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+
+      .slide:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .slide.dark {
+        background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 62%, #13395d 100%);
+        color: var(--white);
+      }
+
+      .slide.dark .subtle-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+        background-size: 48px 48px;
+        pointer-events: none;
+      }
+
+      /* Slide Header & Footer */
+      .slide-head {
+        position: relative;
+        z-index: 2;
+      }
+
+      .eyebrow-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+
+      .eyebrow {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--blue);
+      }
+
+      .dark .eyebrow {
+        color: #93c5fd;
+      }
+
+      .rubric-pill {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--blue-bg);
+        color: var(--blue);
+        border: 1px solid var(--blue-bd);
+      }
+
+      .rubric-pill.rose {
+        background: var(--rose-bg);
+        color: var(--rose);
+        border-color: var(--rose-bd);
+      }
+
+      .rubric-pill.emerald {
+        background: var(--emerald-bg);
+        color: var(--emerald);
+        border-color: var(--emerald-bd);
+      }
+
+      .rubric-pill.amber {
+        background: var(--amber-bg);
+        color: var(--amber);
+        border-color: var(--amber-bd);
+      }
+
+      h1.cover-title {
+        font-size: 68px;
+        font-weight: 800;
+        letter-spacing: -0.035em;
+        line-height: 1.02;
+        color: var(--white);
+      }
+
+      h2.title {
+        font-size: 34px;
+        font-weight: 750;
+        letter-spacing: -0.025em;
+        line-height: 1.15;
+        color: var(--ink);
+      }
+
+      .dark h2.title {
+        color: var(--white);
+      }
+
+      .subtitle {
+        margin-top: 8px;
+        font-size: 16px;
+        line-height: 1.45;
+        color: var(--slate);
+        max-width: 960px;
+      }
+
+      .dark .subtitle {
+        color: #cbd5e1;
+      }
+
+      .slide-body {
+        position: relative;
+        z-index: 2;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 20px;
+        margin: 22px 0 14px;
+      }
+
+      .slide-foot {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .dark .slide-foot {
+        border-top-color: rgba(255, 255, 255, 0.14);
+        color: #94a3b8;
+      }
+
+      .mono {
+        font-family: var(--mono);
+      }
+
+      code {
+        font-family: var(--mono);
+        font-size: 0.88em;
+        padding: 1px 5px;
+        border-radius: 4px;
+        background: #f1f5f9;
+        color: var(--navy);
+        border: 1px solid #e2e8f0;
+      }
+
+      .dark code {
+        background: rgba(255, 255, 255, 0.1);
+        color: #e2e8f0;
+        border-color: rgba(255, 255, 255, 0.16);
+      }
+
+      /* Grids & Cards */
+      .g2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .g3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .g4 {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 22px 24px;
+      }
+
+      .card.white {
+        background: var(--white);
+      }
+
+      .card.navy {
+        background: var(--navy);
+        border-color: var(--navy);
+        color: var(--white);
+      }
+
+      .card.rose {
+        background: var(--rose-bg);
+        border-color: var(--rose-bd);
+      }
+
+      .card.emerald {
+        background: var(--emerald-bg);
+        border-color: var(--emerald-bd);
+      }
+
+      .card.amber {
+        background: var(--amber-bg);
+        border-color: var(--amber-bd);
+      }
+
+      .card.blue {
+        background: var(--blue-bg);
+        border-color: var(--blue-bd);
+      }
+
+      .card.dark-glass {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: var(--white);
+      }
+
+      .card h3 {
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        margin-bottom: 8px;
+        color: var(--ink);
+      }
+
+      .card.navy h3,
+      .card.dark-glass h3 {
+        color: var(--white);
+      }
+
+      .card.rose h3 {
+        color: #881337;
+      }
+
+      .card.emerald h3 {
+        color: #064e3b;
+      }
+
+      .card.amber h3 {
+        color: #78350f;
+      }
+
+      .card.blue h3 {
+        color: #1e3a8a;
+      }
+
+      .card p,
+      .card li {
+        font-size: 13.5px;
+        line-height: 1.5;
+        color: var(--slate);
+      }
+
+      .card.navy p,
+      .card.dark-glass p,
+      .card.dark-glass li {
+        color: #cbd5e1;
+      }
+
+      .card ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .card ul li {
+        position: relative;
+        padding-left: 14px;
+      }
+
+      .card ul li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 8px;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--blue);
+      }
+
+      .card.emerald ul li::before { background: var(--emerald); }
+      .card.amber ul li::before { background: var(--amber); }
+      .card.rose ul li::before { background: var(--rose); }
+      .card.dark-glass ul li::before { background: #60a5fa; }
+
+      .kpi {
+        font-size: 42px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+        color: var(--navy);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .kpi.rose { color: var(--rose); }
+      .kpi.emerald { color: var(--emerald); }
+      .kpi.blue { color: var(--blue); }
+      .kpi.white { color: var(--white); }
+
+      .kpi-label {
+        margin-top: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .kpi-note {
+        margin-top: 6px;
+        font-size: 12.5px;
+        line-height: 1.4;
+        color: var(--slate);
+      }
+
+      /* Tables */
+      table.deck-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      table.deck-table th {
+        text-align: left;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        padding: 11px 14px;
+        background: var(--surface);
+        color: var(--muted);
+        border-bottom: 1px solid var(--line);
+      }
+
+      table.deck-table td {
+        padding: 11px 14px;
+        border-bottom: 1px solid #f1f5f9;
+        color: var(--ink);
+        vertical-align: top;
+        line-height: 1.42;
+      }
+
+      table.deck-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      table.deck-table td.num,
+      table.deck-table th.num {
+        text-align: right;
+        font-family: var(--mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .dark table.deck-table {
+        background: rgba(255, 255, 255, 0.04);
+        border-color: rgba(255, 255, 255, 0.14);
+      }
+
+      .dark table.deck-table th {
+        background: rgba(255, 255, 255, 0.08);
+        color: #93c5fd;
+        border-bottom-color: rgba(255, 255, 255, 0.14);
+      }
+
+      .dark table.deck-table td {
+        color: #e2e8f0;
+        border-bottom-color: rgba(255, 255, 255, 0.08);
+      }
+
+      /* Tags & Channel Chips */
+      .chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: var(--white);
+        color: var(--ink);
+      }
+
+      .chip .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+      }
+
+      .tag {
+        display: inline-block;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        font-weight: 700;
+        padding: 2px 7px;
+        border-radius: 5px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .tag.live { background: #dcfce7; color: #166534; }
+      .tag.poc { background: #fef3c7; color: #92400e; }
+      .tag.next { background: #dbeafe; color: #1e40af; }
+      .tag.block { background: #ffe4e6; color: #9f1239; }
+
+      .dark .tag.live { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
+      .dark .tag.poc { background: rgba(245, 158, 11, 0.22); color: #fcd34d; }
+      .dark .tag.next { background: rgba(59, 130, 246, 0.22); color: #93c5fd; }
+
+      /* Slide 1 cover layout */
+      .cover-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: rgba(59, 130, 246, 0.16);
+        border: 1px solid rgba(147, 197, 253, 0.35);
+        color: #bfdbfe;
+        width: fit-content;
+      }
+
+      .cover-meta-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 12px;
+      }
+
+      .cover-meta-box {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 10px;
+        padding: 14px 16px;
+      }
+
+      .cover-meta-box .lbl {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #93c5fd;
+        font-weight: 700;
+      }
+
+      .cover-meta-box .val {
+        margin-top: 4px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--white);
+        word-break: break-word;
+      }
+
+      /* Watermark mini preview */
+      .wm-preview {
+        position: relative;
+        overflow: hidden;
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 14px 18px;
+      }
+
+      .wm-stamp {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: rotate(-14deg);
+        font-family: var(--mono);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: rgba(15, 41, 66, 0.09);
+        pointer-events: none;
+        white-space: nowrap;
+      }
+
+      /* Kanban mini preview */
+      .kanban-strip {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .k-col {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 12px;
+        text-align: center;
+      }
+
+      .k-col .k-dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        margin-right: 5px;
+      }
+
+      .k-col .k-name {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--slate);
+      }
+
+      .k-col .k-num {
+        margin-top: 6px;
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--navy);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Callout strip */
+      .callout {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 18px;
+        border-radius: 10px;
+        background: var(--navy);
+        color: var(--white);
+        font-size: 13px;
+      }
+
+      .callout.light {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        color: var(--ink);
+      }
+
+      /* Speaker notes (hidden on PDF print, toggleable on screen with N) */
+      .speaker-note {
+        display: none;
+        margin-top: 8px;
+        padding: 10px 14px;
+        border-left: 3px solid var(--blue);
+        background: #f1f5f9;
+        color: #334155;
+        font-size: 12px;
+        line-height: 1.45;
+        border-radius: 0 6px 6px 0;
+      }
+
+      .dark .speaker-note {
+        background: rgba(255, 255, 255, 0.08);
+        border-left-color: #60a5fa;
+        color: #e2e8f0;
+      }
+
+      body.show-notes .speaker-note {
+        display: block;
+      }
+
+      /* Floating presenter toolbar (hidden on print) */
+      .toolbar {
+        position: fixed;
+        bottom: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(8, 24, 41, 0.92);
+        backdrop-filter: blur(8px);
+        color: var(--white);
+        padding: 8px 14px;
+        border-radius: 999px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        font-size: 12px;
+      }
+
+      .toolbar button {
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--white);
+        border-radius: 999px;
+        padding: 5px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: var(--sans);
+      }
+
+      .toolbar button:hover {
+        background: rgba(255, 255, 255, 0.18);
+      }
+
+      .toolbar button.primary {
+        background: var(--blue);
+        border-color: var(--blue);
+      }
+
+      .toolbar .counter {
+        font-family: var(--mono);
+        font-size: 12px;
+        padding: 0 6px;
+        color: #cbd5e1;
+      }
+
+      /* Exact 16:9 Print-to-PDF */
+      @page {
+        size: 1280px 720px;
+        margin: 0;
+      }
+
+      @media print {
+        html,
+        body {
+          background: var(--white);
+          width: 1280px;
+          margin: 0;
+          padding: 0;
+        }
+        .deck {
+          display: block;
+          padding: 0;
+          gap: 0;
+        }
+        .slide {
+          border-radius: 0;
+          box-shadow: none;
+          margin: 0;
+          width: 1280px;
+          height: 720px;
+        }
+        .toolbar,
+        .speaker-note {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="deck" id="deck">
+      <!-- ================================================================ -->
+      <!-- SLIDE 1 · COVER (DARK)                                           -->
+      <!-- ================================================================ -->
+      <section class="slide dark" data-slide="1">
+        <div class="subtle-grid"></div>
+        <div class="slide-head" style="display:flex; justify-content:space-between; align-items:center;">
+          <div class="cover-badge">NOVA '26 AI HACKATHON • TAWG CREATOLOGY PVT. LTD.</div>
+          <span class="mono" style="font-size:12px; color:#93c5fd;">COMMIT bf76b94 • BRANCH main</span>
+        </div>
+
+        <div class="slide-body" style="gap:24px;">
+          <div>
+            <h1 class="cover-title">EduCRM</h1>
+            <p style="margin-top:16px; font-size:28px; font-weight:600; color:#e2e8f0; letter-spacing:-0.015em; max-width:920px; line-height:1.25;">
+              DPDP-Ready Zero-Trust Omnichannel Admissions CRM
+            </p>
+            <p class="subtitle" style="margin-top:14px; font-size:16px;">
+              One timeline across 7 admissions channels. Zero raw PII in the browser. Built for lean serverless scale on Next.js 16, Supabase PostgreSQL, and Gemini 2.5 Flash.
+            </p>
+          </div>
+
+          <div class="cover-meta-grid">
+            <div class="cover-meta-box">
+              <div class="lbl">Presenter</div>
+              <div class="val">Abhilash Panda</div>
+            </div>
+            <div class="cover-meta-box">
+              <div class="lbl">Event &amp; Case</div>
+              <div class="val">NOVA '26 • TAWG Creatology<br /><span style="font-size:11px; color:#94a3b8;">Dec 28, 2026 • 6:00–8:30 PM IST</span></div>
+            </div>
+            <div class="cover-meta-box">
+              <div class="lbl">GitHub Repository</div>
+              <div class="val mono" style="font-size:11.5px;">github.com/Innovative777/educrm-dpdp-crm</div>
+            </div>
+            <div class="cover-meta-box">
+              <div class="lbl">Live Deployment</div>
+              <div class="val mono" style="font-size:11.5px; color:#fcd34d;">[Add Live Vercel URL]</div>
+            </div>
+          </div>
+
+          <div class="speaker-note">
+            <strong>Speaker Note (0:00):</strong> Open confidently: "EduCRM solves TAWG Creatology's core admissions challenge—unifying 7 channels while ensuring student data never leaves the office under India's DPDP Act."
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>EduCRM • Next.js 16.5.3 · TypeScript · Tailwind CSS v4 · Supabase · Gemini 2.5 Flash</span>
+          <span class="mono">01 / 10</span>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- SLIDE 2 · THE PROBLEM                                            -->
+      <!-- ================================================================ -->
+      <section class="slide" data-slide="2">
+        <div class="slide-head">
+          <div class="eyebrow-row">
+            <span class="eyebrow">01 • The Problem</span>
+            <span class="rubric-pill rose">DPDP SEC. 8(5) RISK</span>
+          </div>
+          <h2 class="title">High-volume admissions still leak student PII every day</h2>
+          <p class="subtitle">Indian higher-education teams chase leads across disconnected tools—exposing raw phone numbers before strict DPDP enforcement arrives.</p>
+        </div>
+
+        <div class="slide-body">
+          <div class="g3">
+            <div class="card white" style="padding:26px;">
+              <div class="kpi">4.5 Cr</div>
+              <div class="kpi-label">Higher-Ed Students (AISHE)</div>
+              <p class="kpi-note">India's admissions ecosystem processes massive seasonal lead volume—phones, emails, scores, and guardian discussions.</p>
+            </div>
+            <div class="card rose" style="padding:26px;">
+              <div class="kpi rose">₹250 Cr</div>
+              <div class="kpi-label">Max DPDP Penalty • Sec. 8(5)</div>
+              <p class="kpi-note">Failure to maintain reasonable security safeguards to prevent personal data breaches carries up to ₹250 Cr in statutory penalty.</p>
+            </div>
+            <div class="card amber" style="padding:26px;">
+              <div class="kpi" style="color:var(--amber);">13 May 2027</div>
+              <div class="kpi-label">DPDP Enforcement Milestone</div>
+              <p class="kpi-note">Institutions need verifiable consent, access limitation, breach detection, and audit accountability built into daily CRM workflows.</p>
+            </div>
+          </div>
+
+          <div class="g2">
+            <div class="card white">
+              <h3>Where Admissions Teams Leak Data Today</h3>
+              <ul>
+                <li><strong>Counsellor-to-phone leakage:</strong> Raw student numbers copied to personal WhatsApp, dialers, and offline Excel sheets.</li>
+                <li><strong>Unmonitored bulk exports:</strong> Departing staff or off-site laptops can pull full CSV lead lists with zero deterrence.</li>
+                <li><strong>Weak role boundaries:</strong> Client-side hiding lets curious staff inspect other pods' leads or admin logs.</li>
+              </ul>
+            </div>
+            <div class="card white">
+              <h3>Why Fragmented Channels Hurt Conversion</h3>
+              <ul>
+                <li><strong>7 disconnected silos:</strong> Calls, WhatsApp, SMS, Email, Web Chat, Video, and Walk-ins live in separate apps.</li>
+                <li><strong>No single context:</strong> Counsellors repeat discovery questions because parents' walk-in or SMS updates vanish.</li>
+                <li><strong>Expensive bolt-ons:</strong> Legacy CRM + separate DLP + BI stacks routinely hit <strong>₹1,800–₹3,200/seat/month</strong>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="speaker-note">
+            <strong>Speaker Note:</strong> Anchor urgency on 13 May 2027 and ₹250 Cr under Sec. 8(5). Emphasize that TAWG Creatology needs both zero-trust control and one omnichannel workspace without enterprise SaaS bloat.
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>Source: AISHE higher-education scale; DPDP Act 2023 Sec. 8(5) • docs/security-note.md</span>
+          <span class="mono">02 / 10</span>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- SLIDE 3 · OUR SOLUTION (ARCHITECTURE)                            -->
+      <!-- ================================================================ -->
+      <section class="slide" data-slide="3">
+        <div class="slide-head">
+          <div class="eyebrow-row">
+            <span class="eyebrow">02 • Our Solution</span>
+            <span class="rubric-pill">END-TO-END ARCHITECTURE</span>
+          </div>
+          <h2 class="title">Every request passes through a fail-closed, server-masked pipeline</h2>
+          <p class="subtitle">Zero raw PII crosses the API boundary. Defense-in-depth spans Next.js 16 proxy, API handlers, PostgreSQL views, and immutable triggers.</p>
+        </div>
+
+        <div class="slide-body" style="gap:24px;">
+          <!-- Crisp inline SVG architecture flow -->
+          <div class="card white" style="padding:28px 20px;">
+            <svg viewBox="0 0 1100 220" width="100%" height="220" role="img" aria-label="EduCRM request flow architecture diagram">
+              <defs>
+                <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+                </marker>
+                <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#be123c" />
+                </marker>
+              </defs>
+
+              <!-- Node 1: Browser -->
+              <rect x="8" y="42" width="136" height="92" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+              <text x="76" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">BROWSER UI</text>
+              <text x="76" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Next.js 16 App</text>
+              <text x="76" y="113" text-anchor="middle" font-size="10.5" fill="#475569">Watermark + PiiGuard</text>
+
+              <!-- Arrow 1->2 -->
+              <line x1="144" y1="88" x2="176" y2="88" stroke="#475569" stroke-width="2" marker-end="url(#arr)" />
+
+              <!-- Node 2: src/proxy.ts -->
+              <rect x="180" y="34" width="152" height="108" rx="10" fill="#0f2942" />
+              <text x="256" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#93c5fd">ZERO-TRUST GATE</text>
+              <text x="256" y="86" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">src/proxy.ts</text>
+              <text x="256" y="106" text-anchor="middle" font-size="10.5" fill="#cbd5e1">IP + Device Check</text>
+              <text x="256" y="123" text-anchor="middle" font-size="10.5" fill="#cbd5e1">Admin Isolation</text>
+
+              <!-- Blocked branch down from proxy -->
+              <line x1="256" y1="142" x2="256" y2="174" stroke="#be123c" stroke-width="2" marker-end="url(#arrRed)" />
+              <rect x="166" y="177" width="180" height="34" rx="7" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.2" />
+              <text x="256" y="198" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9f1239">HTTP 403 + Audit Log</text>
+
+              <!-- Arrow 2->3 -->
+              <line x1="332" y1="88" x2="364" y2="88" stroke="#475569" stroke-width="2" marker-end="url(#arr)" />
+
+              <!-- Node 3: httpOnly RBAC -->
+              <rect x="368" y="42" width="142" height="92" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5" />
+              <text x="439" y="72" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">SESSION LAYER</text>
+              <text x="439" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">httpOnly RBAC</text>
+              <text x="439" y="113" text-anchor="middle" font-size="10" fill="#475569">Ignores spoof headers</text>
+
+              <!-- Arrow 3->4 -->
+              <line x1="510" y1="88" x2="542" y2="88" stroke="#475569" stroke-width="2" marker-end="url(#arr)" />
+
+              <!-- Node 4: Server-Masked APIs -->
+              <rect x="546" y="34" width="160" height="108" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+              <text x="626" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">12 ROUTE HANDLERS</text>
+              <text x="626" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Server-Masked APIs</text>
+              <text x="626" y="106" text-anchor="middle" font-size="10" fill="#475569">toMaskedStudent()</text>
+              <text x="626" y="123" text-anchor="middle" font-size="10" fill="#475569">POC scope + Export 403</text>
+
+              <!-- AI sidecar below APIs -->
+              <line x1="626" y1="142" x2="626" y2="174" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)" />
+              <rect x="530" y="177" width="192" height="34" rx="7" fill="#fffbeb" stroke="#fde68a" stroke-width="1.2" />
+              <text x="626" y="198" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">Gemini 2.5 Flash / Fallback</text>
+
+              <!-- Arrow 4->5 -->
+              <line x1="706" y1="88" x2="738" y2="88" stroke="#475569" stroke-width="2" marker-end="url(#arr)" />
+
+              <!-- Node 5: students_masked + audit_logs -->
+              <rect x="742" y="34" width="160" height="108" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5" />
+              <text x="822" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">DB PROJECTION</text>
+              <text x="822" y="86" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">students_masked</text>
+              <text x="822" y="106" text-anchor="middle" font-size="10" fill="#065f46">SHA-256 audit_logs</text>
+              <text x="822" y="123" text-anchor="middle" font-size="10" fill="#065f46">RLS + No-Update Triggers</text>
+
+              <!-- Arrow 5->6 -->
+              <line x1="902" y1="88" x2="934" y2="88" stroke="#475569" stroke-width="2" marker-end="url(#arr)" />
+
+              <!-- Node 6: Dual-Mode Store -->
+              <rect x="938" y="34" width="154" height="108" rx="10" fill="#0f2942" />
+              <text x="1015" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6ee7b7">DUAL-MODE ADAPTER</text>
+              <text x="1015" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Supabase PG</text>
+              <text x="1015" y="106" text-anchor="middle" font-size="10" fill="#cbd5e1">+ Safe Fallback Store</text>
+              <text x="1015" y="123" text-anchor="middle" font-size="10" fill="#94a3b8">repository.ts</text>
+            </svg>
+          </div>
+
+          <div class="g4">
+            <div class="card">
+              <div class="kpi" style="font-size:28px;">6 Pages</div>
+              <div class="kpi-note"><code>/</code>, <code>/pipeline</code>, <code>/students</code>, <code>/students/[id]</code>, <code>/security</code>, <code>/economics</code></div>
+            </div>
+            <div class="card">
+              <div class="kpi" style="font-size:28px;">12 APIs</div>
+              <div class="kpi-note">Students, actions, simulate, AI brief, Sentinel, devices, export <code>403</code>, audit logs</div>
+            </div>
+            <div class="card">
+              <div class="kpi" style="font-size:28px;">5 Tables</div>
+              <div class="kpi-note"><code>users</code>, <code>registered_devices</code>, <code>students</code>, <code>interactions</code>, <code>audit_logs</code> + 9 RLS policies</div>
+            </div>
+            <div class="card">
+              <div class="kpi" style="font-size:28px;">0 Keys Needed</div>
+              <div class="kpi-note">Auto-falls back to seeded in-memory store &amp; deterministic AI when env vars are unset</div>
+            </div>
+          </div>
+
+          <div class="speaker-note">
+            <strong>Speaker Note:</strong> Walk left-to-right in 15 seconds: proxy gates IP &amp; admin role, session reads httpOnly cookies, APIs mask raw PII, SQL adds RLS + immutability triggers, and the dual-mode adapter runs on Supabase or zero-config local seed.
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>Verified files: src/proxy.ts · src/lib/security/session.ts · src/lib/data/repository.ts · supabase/schema.sql</span>
+          <span class="mono">03 / 10</span>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- SLIDE 4 · ZERO-TRUST SECURITY & ANTI-EXFILTRATION (30 PTS)       -->
+      <!-- ================================================================ -->
+      <section class="slide" data-slide="4">
+        <div class="slide-head">
+          <div class="eyebrow-row">
+            <span class="eyebrow">03 • Zero-Trust Data Security</span>
+            <span class="rubric-pill rose">RUBRIC WEIGHT: 30 PTS</span>
+          </div>
+          <h2 class="title">Five independent controls keep student data inside the office</h2>
+          <p class="subtitle">Built so neither a lost laptop, a DevTools inspection, nor a bulk export click can leak raw prospective student contacts.</p>
+        </div>
+
+        <div class="slide-body">
+          <div class="g3">
+            <div class="card white">
+              <span class="tag block">HTTP 403</span>
+              <h3 style="margin-top:10px;">Outside IP &amp; Device Gate</h3>
+              <p>Top-bar <strong>Demo Security Toggle</strong> switches <code>Office Device</code> (<code>10.24.16.42</code>) vs. <code>Outside IP</code> (<code>103.184.92.14</code> / <code>UNREG-EXT-00</code>). Protected APIs return <strong>403</strong> before business logic runs.</p>
+            </div>
+            <div class="card white">
+              <span class="tag live">SERVER-ONLY</span>
+              <h3 style="margin-top:10px;">True PII Masking</h3>
+              <p><code>toMaskedStudent()</code> in <code>masking.ts</code> strips <code>phoneRaw</code> &amp; <code>emailRaw</code> server-side. Client JSON contains only <code>+91 98*** **210</code> &amp; <code>a****@gmail.com</code> (<code>hasPhoneRaw: false</code>).</p>
+            </div>
+            <div class="card white">
+              <span class="tag block">PERMANENT 403</span>
+              <h3 style="margin-top:10px;">Hard-Blocked Bulk Export</h3>
+              <p><code>GET/POST /api/export</code> always returns <strong>HTTP 403</strong> (<code>EXPORT_FORBIDDEN</code>), sets <code>X-Audit-Hash</code>, and writes a critical <code>BLOCKED_EXPORT</code> entry into <code>audit_logs</code>.</p>
+            </div>
+          </div>
+
+          <div class="g2">
+            <div class="card white">
+              <h3>DOM Copy Guard (<code>pii-guard.tsx</code>)</h3>
+              <p style="margin-bottom:10px;">Every masked contact cell blocks <code>user-select</code>, <code>onCopy</code>, <code>onCut</code>, <code>onDragStart</code>, and right-click context menu—emitting a warning toast and firing <code>POST /api/security/copy-attempt</code> to log <code>BLOCKED_COPY_ATTEMPT</code>.</p>
+              <div class="mono" style="font-size:12px; display:inline-flex; align-items:center; gap:8px; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:6px; padding:6px 12px; color:#334155;">
+                <span>LOCKED</span>
+                <strong>+91 98*** **210</strong>
+                <span style="color:#be123c;">• Copy Blocked</span>
+              </div>
+            </div>
+
+            <div class="card white">
+              <h3>Dynamic Forensic Watermark (<code>watermark-overlay.tsx</code>)</h3>
+              <p style="margin-bottom:10px;">Every unlocked student profile displays a diagonal, non-removable <code>pointer-events-none</code> watermark tying screenshots or photos directly to the active actor, IP, and live IST timestamp.</p>
+              <div class="wm-preview">
+                <div class="wm-stamp">priya.sharma@educrm.in • IP 10.24.16.42 • 27 Dec 2026 20:45 IST • DPDP RESTRICTED</div>
+                <div style="font-size:12.5px; font-weight:700; color:var(--ink);">Aarav Kulkarni • EDU-2026-101</div>
+                <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">B.Tech AI &amp; Data Science • Pune • Print-guard CSS enabled</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout">
+            <span><strong>Security Headers on Every Response (<code>src/proxy.ts</code>):</strong> <code>X-Content-Type-Options: nosniff</code> · <code>X-Frame-Options: DENY</code> · <code>Referrer-Policy: no-referrer</code></span>
+            <span class="mono" style="color:#6ee7b7; font-size:11px;">DPDP SEC. 8(4) &amp; 8(5)</span>
+          </div>
+
+          <div class="speaker-note">
+            <strong>Speaker Note:</strong> Stress the contrast vs. typical demos: raw numbers are never in DevTools JSON—even if someone inspects the network response, they only receive masked strings.
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>Verified files: src/proxy.ts · src/lib/security/masking.ts · src/app/api/export/route.ts · src/components/pii-guard.tsx</span>
+          <span class="mono">04 / 10</span>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- SLIDE 5 · STEP-UP GOVERNANCE & ADMIN ISOLATION                   -->
+      <!-- ================================================================ -->
+      <section class="slide" data-slide="5">
+        <div class="slide-head">
+          <div class="eyebrow-row">
+            <span class="eyebrow">04 • Governance &amp; Least Privilege</span>
+            <span class="rubric-pill">FAIL-CLOSED RBAC</span>
+          </div>
+          <h2 class="title">Every sensitive view demands a reason—and non-admins hit hard 403s</h2>
+          <p class="subtitle">Identity derives strictly from the <code>httpOnly</code> cookie. Spoofed headers, direct ID probes, and unauthorized admin visits all fail closed and log.</p>
+        </div>
+
+        <div class="slide-body">
+          <div class="g2">
+            <div class="card white" style="padding:26px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+                <h3 style="margin:0;">1. Step-Up Access Reason Gate</h3>
+                <span class="tag block">HTTP 400</span>
+              </div>
+              <p style="margin-bottom:12px;">Opening any student profile (<code>GET /api/students/[id]</code>) requires a documented purpose (min 5 chars). Missing reason returns <code>400 ACCESS_REASON_REQUIRED</code>.</p>
+              <ul>
+                <li>1-click preset pills (e.g., <em>Scheduled admissions counselling call</em>) or custom reason.</li>
+                <li>Recorded inside <code>audit_logs.details.accessReason</code> alongside actor email, IP, and timestamp.</li>
+                <li><strong>Lock Profile</strong> button clears <code>sessionStorage</code> so judges can re-trigger the prompt live.</li>
+              </ul>
+            </div>
+
+            <div class="card white" style="padding:26px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+                <h3 style="margin:0;">2. POC-Scoped Lead Isolation</h3>
+                <span class="tag block">HTTP 403</span>
+              </div>
+              <p style="margin-bottom:12px;">Counsellors only access leads assigned to their <code>user_id</code>; Team Leads see their pod; Admins see all <code>12</code> leads.</p>
+              <ul>
+                <li>Direct ID probe (Priya → Rohan's <code>EDU-2026-107</code>) returns <strong>403</strong> <code>UNAUTHORIZED_STUDENT_ACCESS</code>.</li>
+                <li>Enforced across all 5 endpoints: <code>GET/PATCH</code>, <code>actions</code>, <code>simulate</code>, and <code>ai/brief</code>.</li>
+                <li>New lead assignment locked to actor scope (no cross-pod dumping).</li>
+              </ul>
+            </div>
+
+            <div class="card white" style="padding:26px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+                <h3 style="margin:0;">3. Fail-Closed Admin Isolation</h3>
+                <span class="tag block">HTTP 403</span>
+              </div>
+              <p style="margin-bottom:12px;"><code>/security</code>, <code>/api/audit-logs</code>, <code>/api/devices</code>, and <code>/api/security/sentinel</code> require <code>admin</code> (<code>manager</code> normalized to <code>admin</code>).</p>
+              <ul>
+                <li>Client-supplied <code>x-educrm-role: admin</code> headers are <strong>completely ignored</strong>.</li>
+                <li>Admin nav link hidden from Counsellor &amp; Team Lead in desktop and mobile menus.</li>
+                <li>Every denied attempt logs <code>UNAUTHORIZED_ADMIN_ACCESS</code> at proxy and route layers.</li>
+              </ul>
+            </div>
+
+            <div class="card white" style="padding:26px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+                <h3 style="margin:0;">4. Immutable Hash-Chained Ledger</h3>
+                <span class="tag live">APPEND-ONLY</span>
+              </div>
+              <p style="margin-bottom:12px;"><code>audit_logs</code> chains every record with SHA-256 (<code>computeAuditHash()</code> linking <code>prev_hash → entry_hash</code>).</p>
+              <ul>
+                <li>PostgreSQL trigger function <code>prevent_audit_mutation()</code> blocks all updates and deletes.</li>
+                <li>Triggers: <code>trg_audit_logs_no_update</code> &amp; <code>trg_audit_logs_no_delete</code>.</li>
+                <li>9 RLS policies + <code>students_masked</code> view enforce defense-in-depth inside Postgres.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="speaker-note">
+            <strong>Speaker Note:</strong> Call out that we actually tested header spoofing (`x-educrm-role: admin`) and cross-counsellor ID lookups—all returned HTTP 403 and generated real hash-chained entries in `audit_logs`.
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>Verified files: src/app/api/students/[id]/route.ts · src/app/security/page.tsx · supabase/schema.sql</span>
+          <span class="mono">05 / 10</span>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- SLIDE 6 · ONE CRM FOR EVERY CHANNEL (25 PTS)                     -->
+      <!-- ================================================================ -->
+      <section class="slide" data-slide="6">
+        <div class="slide-head">
+          <div class="eyebrow-row">
+            <span class="eyebrow">05 • Unified Omnichannel</span>
+            <span class="rubric-pill emerald">RUBRIC WEIGHT: 25 PTS</span>
+          </div>
+          <h2 class="title">All 7 admissions channels unified in one idempotent chronological timeline</h2>
+          <p class="subtitle">Counsellors never switch apps or lose parent context—and outbound actions execute through server-side gateways.</p>
+        </div>
+
+        <div class="slide-body" style="gap:20px;">
+          <div class="chip-row">
+            <span class="chip"><span class="dot" style="background:#3b82f6;"></span>Call</span>
+            <span class="chip"><span class="dot" style="background:#10b981;"></span>WhatsApp</span>
+            <span class="chip"><span class="dot" style="background:#06b6d4;"></span>SMS</span>
+            <span class="chip"><span class="dot" style="background:#6366f1;"></span>Email</span>
+            <span class="chip"><span class="dot" style="background:#64748b;"></span>Web Chat</span>
+            <span class="chip"><span class="dot" style="background:#f97316;"></span>Video</span>
+            <span class="chip"><span class="dot" style="background:#14b8a6;"></span>Walk-in</span>
+            <span class="rubric-pill emerald" style="margin-left:auto;">7 / 7 ACTIVE IN SEEDED TIMELINE</span>
+          </div>
+
+          <div class="g2">
+            <div class="card white">
+              <h3>Single Student Timeline (<code>student-timeline.tsx</code>)</h3>
+              <p style="margin-bottom:10px;">Example: <strong>Aarav Kulkarni (<code>EDU-2026-101</code>)</strong> merges all 7 channels in reverse chronological order—with channel filter pills, direction badges (Inbound/Outbound), and masked metadata.</p>
+              <table class="deck-table" style="font-size:12px;">
+                <thead>
+                  <tr><th>Channel</th><th>Dir</th><th>Summary</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Walk-in</strong></td><td>IN</td><td>Campus tour &amp; AI Robotics Lab visit (Badge <code>VIS-441</code>)</td></tr>
+                  <tr><td><strong>SMS</strong></td><td>IN</td><td>Submitted draft application; asked seat-lock deadline</td></tr>
+                  <tr><td><strong>Video</strong></td><td>OUT</td><td>Parent &amp; faculty Q&amp;A session (22m, EduMeet)</td></tr>
+                  <tr><td><strong>WhatsApp</strong></td><td>OUT</td><td>Shared curriculum PDF &amp; 25% scholarship slab</td></tr>
+                  <tr><td><strong>Call</strong></td><td>OUT</td><td>Discovery call (7m 42s) via masked bridge</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:16px;">
+              <div class="card blue">
+                <h3>Server-Side Outbound Gateway</h3>
+                <p style="margin-bottom:8px;"><code>POST /api/students/[id]/actions</code> resolves raw phone/email strictly server-side and returns only masked destination + audit hash.</p>
+                <div class="mono" style="font-size:11px; color:#1e3a8a;">
+                  exotel-masked-bridge • meta-cloud-relay • msg91-dlt-relay • ses-india-relay • edumeet-instant-room
+                </div>
+              </div>
+
+              <div class="card emerald">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                  <h3 style="margin:0;">Channel Simulator + Idempotency Guard</h3>
+                  <span class="tag live">60S DEDUP</span>
+                </div>
+                <p>Live drawer (<code>channel-simulator-drawer.tsx</code>) injects realistic events across all 7 channels into <code>POST /api/interactions/simulate</code>.</p>
+                <p style="margin-top:8px;">Supports <code>Idempotency-Key</code> header or SHA-256 content fingerprint—replays return <strong>HTTP 200</strong> with <code>X-Idempotency-Replayed: true</code> and toast <em>&ldquo;Duplicate event suppressed&rdquo;</em> (no duplicate row or intent double-boost).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="speaker-note">
+            <strong>Speaker Note:</strong> Mention the idempotency guard—it shows production thinking around carrier webhook retries and keeps demo timelines crisp even after accidental double-clicks.
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>Verified files: src/components/student-timeline.tsx · src/app/api/interactions/simulate/route.ts · src/app/api/students/[id]/actions/route.ts</span>
+          <span class="mono">06 / 10</span>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- SLIDE 7 · AI TIED TO SECURITY & SPEED                            -->
+      <!-- ================================================================ -->
+      <section class="slide" data-slide="7">
+        <div class="slide-head">
+          <div class="eyebrow-row">
+            <span class="eyebrow">06 • High-Logic Applied AI</span>
+            <span class="rubric-pill">GEMINI 2.5 FLASH + FALLBACK</span>
+          </div>
+          <h2 class="title">Practical AI tied directly to conversion speed and insider-threat defense</h2>
+          <p class="subtitle">No generic chatbot widget. Two focused server-side workflows operating on masked payloads only—with safe deterministic fallback if <code>GEMINI_API_KEY</code> is absent.</p>
+        </div>
+
+        <div class="slide-body">
+          <div class="g2">
+            <div class="card white" style="padding:26px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <span class="rubric-pill emerald">CONVERSION SPEED</span>
+                <span class="mono" style="font-size:11px; color:var(--muted);">POST /api/ai/brief</span>
+              </div>
+              <h3 style="font-size:20px; margin-bottom:8px;">3-Bullet Thread Brief &amp; Intent Score</h3>
+              <p style="margin-bottom:14px;">Turns messy multi-channel threads into an instant action card before every parent callback—strictly JSON, never given raw phone or email.</p>
+              <ul>
+                <li><strong>3 crisp bullets:</strong> academic/budget fit, channel engagement breadth, and latest touchpoint context.</li>
+                <li><strong>Intent score (0–100):</strong> classifies <code>Hot</code> / <code>Warm</code> / <code>Cold</code> and syncs score back to the lead record.</li>
+                <li><strong>Next Best Action:</strong> e.g., faculty Q&amp;A invite, scholarship NEFT reminder, or WhatsApp comparison follow-up.</li>
+                <li><strong>Low token cost:</strong> compact timeline slice (~12 latest events, 9s timeout) keeps Flash spend minimal.</li>
+              </ul>
+            </div>
+
+            <div class="card white" style="padding:26px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <span class="rubric-pill rose">SECURITY DEFENSE</span>
+                <span class="mono" style="font-size:11px; color:var(--muted);">GET/POST /api/security/sentinel</span>
+              </div>
+              <h3 style="font-size:20px; margin-bottom:8px;">Insider-Threat Sentinel (Admin-Only)</h3>
+              <p style="margin-bottom:14px;">Continuously analyzes up to <code>200</code> recent <code>audit_logs</code> rows to compute a live risk score (<code>0–100</code>, <code>low</code> / <code>elevated</code> / <code>critical</code>) across 5 threat rules:</p>
+              <ul>
+                <li><strong>Repeated blocked exports:</strong> flags <code>BLOCKED_EXPORT</code> exfiltration attempts.</li>
+                <li><strong>Rapid profile-view bursts:</strong> flags <code>&ge; 4</code> views within 60 minutes (scraping signal).</li>
+                <li><strong>Off-hours access (IST):</strong> flags reads between <code>22:00</code> and <code>06:00 IST</code>.</li>
+                <li><strong>Untrusted IP / device denials:</strong> aggregates <code>BLOCKED_ACCESS</code> events.</li>
+                <li><strong>RBAC privilege probes:</strong> flags <code>UNAUTHORIZED_ADMIN_ACCESS</code> &amp; <code>UNAUTHORIZED_STUDENT_ACCESS</code>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout light">
+            <span><strong>Zero-Failure Offline Resilience:</strong> When <code>GEMINI_API_KEY</code> is absent or times out (9s cap), <code>src/lib/ai/gemini.ts</code> switches cleanly to deterministic rule engines and transparently badges the UI as <strong><code>Fallback Engine</code></strong> vs. <strong><code>Gemini Live</code></strong>.</span>
+          </div>
+
+          <div class="speaker-note">
+            <strong>Speaker Note:</strong> Judges love honesty: highlight that the UI always labels whether a brief or Sentinel scan came from Gemini Live or the deterministic Fallback Engine—never faking an AI call.
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>Verified files: src/lib/ai/gemini.ts · src/components/ai-thread-brief-card.tsx · src/app/api/security/sentinel/route.ts</span>
+          <span class="mono">07 / 10</span>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- SLIDE 8 · PRODUCT UX & ROLE VIEWS (15 + 15 PTS)                  -->
+      <!-- ================================================================ -->
+      <section class="slide" data-slide="8">
+        <div class="slide-head">
+          <div class="eyebrow-row">
+            <span class="eyebrow">07 • Product UX &amp; Ease of Use</span>
+            <span class="rubric-pill">RUBRIC WEIGHT: 15 + 15 PTS</span>
+          </div>
+          <h2 class="title">High-contrast consulting aesthetic tailored to each admissions role</h2>
+          <p class="subtitle">SSR-hydrated on first paint with zero clutter—each role sees only the controls and leads required for its job.</p>
+        </div>
+
+        <div class="slide-body" style="gap:20px;">
+          <!-- Role Scoping Table -->
+          <table class="deck-table">
+            <thead>
+              <tr>
+                <th>Role Account (Seeded)</th>
+                <th>Lead Scope</th>
+                <th>Lead Allocation</th>
+                <th><code>/security</code> Access</th>
+                <th>Key UI Surfaces</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Counsellor</strong> — Priya Sharma</td>
+                <td><strong>6 leads</strong> (<code>assigned_to = self</code>, 15 events)</td>
+                <td>Self-only on intake</td>
+                <td><span class="tag block">Hidden + 403</span></td>
+                <td>Workspace <code>/</code>, Kanban, Directory, Profile</td>
+              </tr>
+              <tr>
+                <td><strong>Team Lead</strong> — Arjun Menon</td>
+                <td><strong>9 leads</strong> (<code>Admissions Pod A</code>)</td>
+                <td>Within Pod A</td>
+                <td><span class="tag block">Hidden + 403</span></td>
+                <td>Pod queue, stage moves, pod reallocation</td>
+              </tr>
+              <tr>
+                <td><strong>Manager / Admin</strong> — Kavya Nair</td>
+                <td><strong>12 leads</strong> (All pods)</td>
+                <td>Organization-wide</td>
+                <td><span class="tag live">Allowed (200)</span></td>
+                <td>Full CRM + Sentinel, Devices, Audit Ledger</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- 5-Stage Kanban Strip (real seed distribution for Priya's 6? No, show org-wide 12 seeded counts verified: new_lead 3, contacted 2, counselling_done 2, application 3, enrolled 2 = 12!) -->
+          <div class="card white" style="padding:18px 22px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <h3 style="margin:0;">5-Stage Kanban Counselling Pipeline (<code>/pipeline</code>) — Seeded Org Total (12 Leads)</h3>
+              <span class="mono" style="font-size:11px; color:var(--muted);">Drag-and-drop + inline stage selector • audit-logged</span>
+            </div>
+            <div class="kanban-strip">
+              <div class="k-col"><div class="k-name"><span class="k-dot" style="background:#94a3b8;"></span>New Lead</div><div class="k-num">3</div></div>
+              <div class="k-col"><div class="k-name"><span class="k-dot" style="background:#0ea5e9;"></span>Contacted</div><div class="k-num">2</div></div>
+              <div class="k-col"><div class="k-name"><span class="k-dot" style="background:#6366f1;"></span>Counselling Done</div><div class="k-num">2</div></div>
+              <div class="k-col"><div class="k-name"><span class="k-dot" style="background:#f59e0b;"></span>Application</div><div class="k-num">3</div></div>
+              <div class="k-col"><div class="k-name"><span class="k-dot" style="background:#10b981;"></span>Enrolled</div><div class="k-num">2</div></div>
+            </div>
+          </div>
+
+          <div class="g3">
+            <div class="card">
+              <h3>SSR Command Workspace (<code>/</code>)</h3>
+              <p>Server-rendered masked KPIs, pipeline snapshot, and live feed—zero <code>—</code>/<code>0</code> loading flash on first paint.</p>
+            </div>
+            <div class="card">
+              <h3>Masked Directory (<code>/students</code>)</h3>
+              <p>Instant search &amp; stage/intent filters, copy-guarded contact columns, and DPDP Sec. 6 consent modal for new leads.</p>
+            </div>
+            <div class="card">
+              <h3>Admin Command (<code>/security</code>)</h3>
+              <p>Sentinel risk score, Readiness matrix, device Approve/Revoke table, and searchable hash-chained <code>audit_logs</code>.</p>
+            </div>
+          </div>
+
+          <div class="speaker-note">
+            <strong>Speaker Note:</strong> Notice the 12 seeded leads map cleanly across all 5 Kanban stages (3 New, 2 Contacted, 2 Counselled, 3 Applied, 2 Enrolled), and every role switch instantly updates both UI nav and server-enforced API permissions.
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>Verified files: src/app/page.tsx · src/app/pipeline/page.tsx · src/app/students/page.tsx · src/lib/data/seed.ts</span>
+          <span class="mono">08 / 10</span>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- SLIDE 9 · COST-PER-USER ECONOMICS (15 PTS)                       -->
+      <!-- ================================================================ -->
+      <section class="slide" data-slide="9">
+        <div class="slide-head">
+          <div class="eyebrow-row">
+            <span class="eyebrow">08 • Cost-Per-User Transparency</span>
+            <span class="rubric-pill emerald">RUBRIC WEIGHT: 15 PTS</span>
+          </div>
+          <h2 class="title">Lean serverless hosting cuts platform CRM cost by 92–95%</h2>
+          <p class="subtitle">Zero per-seat database markup and built-in DLP eliminate separate enterprise add-on fees. Planning rate: <code>1 USD = ₹85</code>.</p>
+        </div>
+
+        <div class="slide-body" style="gap:18px;">
+          <!-- 3 Preset KPI Cards -->
+          <div class="g3">
+            <div class="card white" style="padding:20px 24px;">
+              <div class="kpi-label" style="margin-top:0;">50 Counsellor Seats</div>
+              <div class="kpi" style="margin-top:6px;">₹180 <span style="font-size:18px; font-weight:600; color:var(--muted);">($2.12)</span></div>
+              <div class="kpi-note">per seat / mo • Total <strong>$106 (₹9,010/mo)</strong> • <strong>92% lower</strong></div>
+            </div>
+            <div class="card navy" style="padding:20px 24px;">
+              <div class="kpi-label" style="margin-top:0; color:#93c5fd;">100 Counsellor Seats</div>
+              <div class="kpi white" style="margin-top:6px;">₹177 <span style="font-size:18px; font-weight:500; color:#cbd5e1;">($2.08)</span></div>
+              <div class="kpi-note" style="color:#cbd5e1;">per seat / mo • Total <strong style="color:#fff;">$208 (₹17,680/mo)</strong> • <strong style="color:#6ee7b7;">92% lower</strong></div>
+            </div>
+            <div class="card emerald" style="padding:20px 24px;">
+              <div class="kpi-label" style="margin-top:0; color:#065f46;">500 Counsellor Seats</div>
+              <div class="kpi emerald" style="margin-top:6px;">₹119 <span style="font-size:18px; font-weight:600; color:#047857;">($1.40)</span></div>
+              <div class="kpi-note" style="color:#065f46;">per seat / mo • Total <strong>$699 (₹59,415/mo)</strong> • <strong>95% lower</strong></div>
+            </div>
+          </div>
+
+          <div class="g2" style="align-items:stretch;">
+            <!-- Breakdown Table -->
+            <table class="deck-table" style="font-size:12.5px;">
+              <thead>
+                <tr>
+                  <th>Monthly Infra Component (USD)</th>
+                  <th class="num">50</th>
+                  <th class="num">100</th>
+                  <th class="num">500</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Vercel Pro (Hosting + <code>src/proxy.ts</code>)</td><td class="num">$40</td><td class="num">$60</td><td class="num">$180</td></tr>
+                <tr><td>Supabase Pro (PG + RLS + Backups)</td><td class="num">$25</td><td class="num">$75</td><td class="num">$260</td></tr>
+                <tr><td>Gemini Flash (Briefs + Sentinel)</td><td class="num">$8</td><td class="num">$16</td><td class="num">$75</td></tr>
+                <tr><td>Audit Archive (R2 / S3 Object Lock)</td><td class="num">$4</td><td class="num">$8</td><td class="num">$35</td></tr>
+                <tr><td>Masked Relay Base (excl. carrier mins)</td><td class="num">$29</td><td class="num">$49</td><td class="num">$149</td></tr>
+                <tr style="background:#f8fafc; font-weight:700;">
+                  <td>Total / Month (USD • INR)</td>
+                  <td class="num">$106</td>
+                  <td class="num">$208</td>
+                  <td class="num">$699</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Visual SVG Comparison Chart -->
+            <div class="card white" style="display:flex; flex-direction:column; justify-content:space-between; padding:20px 22px;">
+              <div>
+                <h3 style="margin-bottom:4px;">Per-Seat Monthly Platform Cost (INR)</h3>
+                <p style="font-size:12px; color:var(--muted);">EduCRM vs. ₹2,200 legacy CRM + DLP + BI anchor</p>
+              </div>
+              <svg viewBox="0 0 480 158" width="100%" height="158" role="img" aria-label="Bar chart comparing legacy CRM seat cost vs EduCRM seat cost">
+                <!-- Legacy -->
+                <text x="0" y="24" font-size="11.5" font-weight="700" fill="#475569">Legacy CRM Stack</text>
+                <rect x="135" y="10" width="275" height="22" rx="5" fill="#94a3b8" />
+                <text x="418" y="25" font-size="11.5" font-weight="700" fill="#334155" font-family="ui-monospace,monospace">₹2,200</text>
+                <!-- 50 seats -->
+                <text x="0" y="62" font-size="11.5" font-weight="600" fill="#0f172a">EduCRM • 50 seats</text>
+                <rect x="135" y="48" width="22.5" height="22" rx="5" fill="#1d4ed8" />
+                <text x="166" y="63" font-size="11.5" font-weight="700" fill="#1d4ed8" font-family="ui-monospace,monospace">₹180 (-92%)</text>
+                <!-- 100 seats -->
+                <text x="0" y="100" font-size="11.5" font-weight="600" fill="#0f172a">EduCRM • 100 seats</text>
+                <rect x="135" y="86" width="22" height="22" rx="5" fill="#0f2942" />
+                <text x="166" y="101" font-size="11.5" font-weight="700" fill="#0f2942" font-family="ui-monospace,monospace">₹177 (-92%)</text>
+                <!-- 500 seats -->
+                <text x="0" y="138" font-size="11.5" font-weight="600" fill="#0f172a">EduCRM • 500 seats</text>
+                <rect x="135" y="124" width="15" height="22" rx="5" fill="#047857" />
+                <text x="159" y="139" font-size="11.5" font-weight="700" fill="#047857" font-family="ui-monospace,monospace">₹119 (-95%)</text>
+              </svg>
+              <div style="font-size:11.5px; color:var(--slate); border-top:1px solid var(--line); padding-top:10px;">
+                <strong>Annual Savings:</strong> ₹12.12 L (50 seats) · ₹24.28 L (100 seats) · <strong>₹124.87 L (500 seats)</strong>.
+              </div>
+            </div>
+          </div>
+
+          <div class="callout light" style="font-size:12px;">
+            <span><strong>Transparent Pass-Through Note:</strong> Carrier telecom minutes, DLT SMS credits, and Meta WhatsApp conversation fees are billed directly at actuals (~<strong>₹140–₹280/seat/mo</strong> depending on call volume).</span>
+          </div>
+
+          <div class="speaker-note">
+            <strong>Speaker Note:</strong> Separately calling out carrier pass-through minutes shows commercial honesty—TAWG Creatology sees exact platform cost vs. telecom usage.
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>Verified files: docs/cost-per-user.md · src/lib/economics.ts · /economics interactive calculator</span>
+          <span class="mono">09 / 10</span>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- SLIDE 10 · HONEST READINESS & 30-DAY HANDOVER (DARK)             -->
+      <!-- ================================================================ -->
+      <section class="slide dark" data-slide="10">
+        <div class="subtle-grid"></div>
+        <div class="slide-head">
+          <div class="eyebrow-row">
+            <span class="eyebrow">09 • Honest Readiness &amp; Handover</span>
+            <span class="rubric-pill" style="background:rgba(16,185,129,0.18); border-color:rgba(110,231,183,0.35); color:#6ee7b7;">30-DAY INTERNSHIP SPRINT</span>
+          </div>
+          <h2 class="title">Built honestly for clean IP handover—not smoke and mirrors</h2>
+          <p class="subtitle">Clear separation between what is enforced today, what is simulated for the 36-hour POC, and our 30-day roadmap in <code>docs/handover-roadmap.md</code>.</p>
+        </div>
+
+        <div class="slide-body" style="gap:20px;">
+          <table class="deck-table">
+            <thead>
+              <tr>
+                <th style="width:18%;">Track</th>
+                <th style="width:27%;"><span class="tag live">Live Today</span></th>
+                <th style="width:27%;"><span class="tag poc">Simulated (POC)</span></th>
+                <th style="width:28%;"><span class="tag next">Week 1–4 Production</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Identity &amp; Network</strong></td>
+                <td><code>src/proxy.ts</code> 403 gate, <code>httpOnly</code> RBAC, ignores spoofed headers, admin isolation.</td>
+                <td>Unsigned <code>educrm_role</code> demo cookie; simulated IP toggle (<code>10.24.16.x</code>).</td>
+                <td><strong>Day 1–7:</strong> Supabase Auth SSO + TOTP MFA; real edge IP + WebAuthn/mTLS certs.</td>
+              </tr>
+              <tr>
+                <td><strong>Data &amp; Audit Trail</strong></td>
+                <td>Server masking, step-up reason (<code>400</code>), <code>/api/export</code> <code>403</code>, Supabase R/W + fallback, SQL triggers.</td>
+                <td>In-memory fallback store; <code>listAuditLogs()</code>/<code>listDevices()</code> read memory; 60s dedup map.</td>
+                <td><strong>Day 1–7:</strong> DB-backed audit/device reads, RPC advisory lock, DB idempotency keys.</td>
+              </tr>
+              <tr>
+                <td><strong>Channels &amp; DPDP Ops</strong></td>
+                <td>7-channel timeline, Simulator + <code>60s</code> dedup, Gemini + fallback AI, Sentinel alerts.</td>
+                <td>Stubbed Exotel / Meta WA / MSG91 / SES / EduMeet relay endpoints.</td>
+                <td><strong>Day 8–21:</strong> Live HMAC webhooks, DPDP erasure workflow, SLA routing, dual-approval export.</td>
+              </tr>
+              <tr>
+                <td><strong>Scale &amp; Assurance</strong></td>
+                <td><code>lint</code> + <code>tsc</code> + <code>next build</code> green (0 errors); cost model in <code>/economics</code>.</td>
+                <td>Single-region demo dataset (<code>12</code> leads, <code>4</code> users, <code>5</code> devices).</td>
+                <td><strong>Day 22–30:</strong> 50–500 seat <code>k6</code> load tests, S3 Object Lock WORM archive, cost reconciliation.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="g3">
+            <div class="card dark-glass" style="padding:16px 20px;">
+              <div class="lbl" style="font-size:10px; letter-spacing:0.1em; color:#93c5fd; font-weight:700; text-transform:uppercase;">GitHub Repo (Commit bf76b94)</div>
+              <div class="mono" style="margin-top:6px; font-size:12.5px; color:#ffffff;">github.com/Innovative777/educrm-dpdp-crm</div>
+            </div>
+            <div class="card dark-glass" style="padding:16px 20px;">
+              <div class="lbl" style="font-size:10px; letter-spacing:0.1em; color:#93c5fd; font-weight:700; text-transform:uppercase;">Live Vercel Deployment</div>
+              <div class="mono" style="margin-top:6px; font-size:12.5px; color:#fcd34d;">[Add Live Vercel URL]</div>
+            </div>
+            <div class="card dark-glass" style="padding:16px 20px;">
+              <div class="lbl" style="font-size:10px; letter-spacing:0.1em; color:#93c5fd; font-weight:700; text-transform:uppercase;">3-Minute Demo Video</div>
+              <div class="mono" style="margin-top:6px; font-size:11px; line-height:1.45; word-break:break-all;">
+                <a href="https://drive.google.com/file/d/19r2Qykgdq4fR-7oYiM7REPTwmM4C4ePx/view?usp=drivesdk" style="color:#6ee7b7; text-decoration:underline;">drive.google.com/file/d/19r2Qykgdq4fR-7oYiM7REPTwmM4C4ePx/view</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="speaker-note">
+            <strong>Speaker Note (Closing):</strong> End strongly: "Every SQL schema, RLS policy, security note, cost model, and Day 1–30 sprint plan is public and secret-free on GitHub at commit bf76b94. Ready for TAWG Creatology Q&amp;A."
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>Thank you • Abhilash Panda • NOVA '26 AI Hackathon • Docs: README.md · docs/security-note.md · docs/handover-roadmap.md</span>
+          <span class="mono">10 / 10</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Presenter Toolbar (auto-hidden when printing to PDF) -->
+    <nav class="toolbar" aria-label="Slide deck controls">
+      <button type="button" id="prevBtn" title="Previous slide (Left arrow)">&#8592; Prev</button>
+      <span class="counter" id="counter">1 / 10</span>
+      <button type="button" id="nextBtn" title="Next slide (Right arrow)">Next &#8594;</button>
+      <button type="button" id="notesBtn" title="Toggle speaker notes (N)">Notes (N)</button>
+      <button type="button" id="printBtn" class="primary" title="Print / Save as 16:9 PDF">Save PDF</button>
+    </nav>
+
+    <script>
+      (() => {
+        const slides = Array.from(document.querySelectorAll(".slide"));
+        const counter = document.getElementById("counter");
+        let current = 0;
+
+        const goTo = (index) => {
+          current = Math.max(0, Math.min(slides.length - 1, index));
+          slides[current].scrollIntoView({ behavior: "smooth", block: "center" });
+          counter.textContent = `${current + 1} / ${slides.length}`;
+        };
+
+        document.getElementById("prevBtn").addEventListener("click", () => goTo(current - 1));
+        document.getElementById("nextBtn").addEventListener("click", () => goTo(current + 1));
+        document.getElementById("notesBtn").addEventListener("click", () => {
+          document.body.classList.toggle("show-notes");
+        });
+        document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+        window.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight" || e.key === "PageDown") {
+            e.preventDefault();
+            goTo(current + 1);
+          } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+            e.preventDefault();
+            goTo(current - 1);
+          } else if (e.key.toLowerCase() === "n") {
+            document.body.classList.toggle("show-notes");
+          }
+        });
+
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                const idx = slides.indexOf(entry.target);
+                if (idx >= 0) {
+                  current = idx;
+                  counter.textContent = `${idx + 1} / ${slides.length}`;
+                }
+              }
+            }
+          },
+          { threshold: 0.55 }
+        );
+        slides.forEach((s) => io.observe(s));
+      })();
+    </script>
+  </body>
+</html>
